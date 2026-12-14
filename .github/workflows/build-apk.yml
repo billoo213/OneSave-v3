@@ -1,0 +1,23 @@
+name: APK
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '21'}
+      - uses: subosito/flutter-action@v2
+        with: {channel: stable}
+      - run: flutter create --platforms=android --org com.onesave --project-name onesave .
+      - run: |
+          cp native/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp native/*.kt android/app/src/main/kotlin/com/onesave/onesave/
+          cp -r native/res/. android/app/src/main/res/
+          cat native/extra.gradle.kts >> android/app/build.gradle.kts
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos --no-fatal-warnings
+      - run: flutter test
+      - run: flutter build apk --release --split-per-abi
+      - uses: actions/upload-artifact@v7
+        with: {name: OneSave-apk, path: build/app/outputs/flutter-apk/*.apk}

@@ -1,0 +1,16 @@
+name: onesave
+description: OneSave - téléchargeur de médias et gestionnaire de liens
+publish_to: none
+version: 0.2.0+2
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter: {sdk: flutter}
+  flutter_localizations: {sdk: flutter}
+  http: ^1.2.0
+  shared_preferences: ^2.3.0
+  background_downloader: ^9.2.0
+dev_dependencies:
+  flutter_test: {sdk: flutter}
+flutter:
+  uses-material-design: true
